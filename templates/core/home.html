@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Home · Arguru{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h1 class="h3">Arguru Club Tournament</h1>
+  <a href="{% url 'core:match_create' %}" class="btn btn-primary">New Match</a>
+</div>
+<p class="text-muted">Use the navigation to manage matches and view reports.</p>
+{% endblock %}
+

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Teams · Arguru{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4">Teams</h1>
+  <a class="btn btn-primary" href="{% url 'core:team_create' %}">New Team</a>
+</div>
+<table class="table table-striped align-middle">
+  <thead><tr><th>Name</th><th>Short</th><th>Founded</th><th></th></tr></thead>
+  <tbody>
+  {% for t in teams %}
+    <tr>
+      <td>{{ t.name }}</td>
+      <td>{{ t.short_name|default:"—" }}</td>
+      <td>{{ t.founded|default:"—" }}</td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'core:team_edit' t.pk %}">Edit</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'core:team_delete' t.pk %}">Delete</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4" class="text-center text-muted">No teams yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

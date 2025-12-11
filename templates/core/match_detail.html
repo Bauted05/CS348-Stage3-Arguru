@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Match · Arguru{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4">{{ match.team_home }} vs {{ match.team_away }}</h1>
+  <div>
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'core:match_edit' match.pk %}">Edit</a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url 'core:match_delete' match.pk %}">Delete</a>
+  </div>
+</div>
+<p class="mb-1"><strong>Date:</strong> {{ match.date }} &nbsp; <strong>Time:</strong> {{ match.time }}</p>
+<p class="mb-1"><strong>Venue:</strong> {{ match.venue|default:"—" }}</p>
+<p class="mb-3"><strong>Score:</strong> {{ match.score_home }}–{{ match.score_away }}</p>
+
+<div class="d-flex justify-content-between align-items-center">
+  <h2 class="h5">Goals</h2>
+  <a class="btn btn-sm btn-success" href="{% url 'core:goal_create' match.pk %}">Add goal</a>
+</div>
+<table class="table table-sm table-hover mt-2">
+  <thead><tr><th>Minute</th><th>Player</th><th>Team</th></tr></thead>
+  <tbody>
+  {% for g in goals %}
+    <tr><td>{{ g.minute }}'</td><td>{{ g.player }}</td><td>{{ g.scoring_team }}</td></tr>
+  {% empty %}
+    <tr><td colspan="3" class="text-center text-muted">No goals yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

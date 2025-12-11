@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Delete · Arguru{% endblock %}
+{% block content %}
+<h1 class="h5">Confirm delete {{ type|default:"Object" }}</h1>
+<p class="text-muted">{{ object }}</p>
+
+{% if impact %}
+  <div class="alert alert-warning">
+    <strong>⚠️ Warning: Deleting this {{ type|lower }} will also delete:</strong>
+    <ul class="mb-0">
+      <li>{{ impact.players }} player(s)</li>
+      <li>{{ impact.matches }} match(es)</li>
+      <li>{{ impact.goals }} goal(s)</li>
+    </ul>
+  </div>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Delete</button>
+  <a class="btn btn-secondary" href="javascript:history.back()">Cancel</a>
+</form>
+{% endblock %}

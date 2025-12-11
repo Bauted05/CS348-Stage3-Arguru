@@ -1,0 +1,60 @@
+[
+  {"model": "core.team", "pk": 1, "fields": {"name": "Arguru United", "short_name": "ARG", "founded": 2023}},
+  {"model": "core.team", "pk": 2, "fields": {"name": "Purdue Panthers", "short_name": "PUR", "founded": 1887}},
+  {"model": "core.team", "pk": 3, "fields": {"name": "West Lafayette FC", "short_name": "WLF", "founded": 1999}},
+  {"model": "core.team", "pk": 4, "fields": {"name": "River City Rovers", "short_name": "RCR", "founded": 2010}},
+  {"model": "core.team", "pk": 5, "fields": {"name": "Boilermakers SC", "short_name": "BSC", "founded": 1910}},
+  {"model": "core.team", "pk": 6, "fields": {"name": "Campus Athletic", "short_name": "CAM", "founded": 2005}},
+
+  {"model": "core.player", "pk": 1, "fields": {"name": "Juan Alvarez", "nationality": "ARG", "position": "GK", "team": 1}},
+  {"model": "core.player", "pk": 2, "fields": {"name": "Mat Smith", "nationality": "USA", "position": "DF", "team": 1}},
+  {"model": "core.player", "pk": 3, "fields": {"name": "Leo Perez", "nationality": "ARG", "position": "MF", "team": 1}},
+  {"model": "core.player", "pk": 4, "fields": {"name": "Bo Li", "nationality": "CHN", "position": "FW", "team": 1}},
+
+  {"model": "core.player", "pk": 5, "fields": {"name": "Chris Park", "nationality": "KOR", "position": "GK", "team": 2}},
+  {"model": "core.player", "pk": 6, "fields": {"name": "Michael James", "nationality": "USA", "position": "DF", "team": 2}},
+  {"model": "core.player", "pk": 7, "fields": {"name": "Wei Xie", "nationality": "CHN", "position": "MF", "team": 2}},
+  {"model": "core.player", "pk": 8, "fields": {"name": "Tom Mcray", "nationality": "USA", "position": "FW", "team": 2}},
+
+  {"model": "core.player", "pk": 9,  "fields": {"name": "Alex Silva", "nationality": "BRA", "position": "GK", "team": 3}},
+  {"model": "core.player", "pk": 10, "fields": {"name": "Nico Torres", "nationality": "URU", "position": "DF", "team": 3}},
+  {"model": "core.player", "pk": 11, "fields": {"name": "Pablo Ruiz", "nationality": "ARG", "position": "MF", "team": 3}},
+  {"model": "core.player", "pk": 12, "fields": {"name": "Sam Green", "nationality": "USA", "position": "FW", "team": 3}},
+
+  {"model": "core.player", "pk": 13, "fields": {"name": "Diego Costa", "nationality": "ESP", "position": "GK", "team": 4}},
+  {"model": "core.player", "pk": 14, "fields": {"name": "Martin Ruiz", "nationality": "ARG", "position": "DF", "team": 4}},
+  {"model": "core.player", "pk": 15, "fields": {"name": "Ismael Soto", "nationality": "MEX", "position": "MF", "team": 4}},
+  {"model": "core.player", "pk": 16, "fields": {"name": "Ethan Cole", "nationality": "USA", "position": "FW", "team": 4}},
+
+  {"model": "core.player", "pk": 17, "fields": {"name": "Luis Gomez", "nationality": "COL", "position": "GK", "team": 5}},
+  {"model": "core.player", "pk": 18, "fields": {"name": "Peter Kane", "nationality": "IRL", "position": "DF", "team": 5}},
+  {"model": "core.player", "pk": 19, "fields": {"name": "Hector Diaz", "nationality": "MEX", "position": "MF", "team": 5}},
+  {"model": "core.player", "pk": 20, "fields": {"name": "Tyler Reed", "nationality": "USA", "position": "FW", "team": 5}},
+
+  {"model": "core.player", "pk": 21, "fields": {"name": "Franco Rossi", "nationality": "ITA", "position": "GK", "team": 6}},
+  {"model": "core.player", "pk": 22, "fields": {"name": "Max Weber", "nationality": "GER", "position": "DF", "team": 6}},
+  {"model": "core.player", "pk": 23, "fields": {"name": "Yuto Tanaka", "nationality": "JPN", "position": "MF", "team": 6}},
+  {"model": "core.player", "pk": 24, "fields": {"name": "Santiago Cruz", "nationality": "ARG", "position": "FW", "team": 6}},
+
+  {"model": "core.match", "pk": 1, "fields": {"date": "2025-11-02", "time": "18:00:00", "venue": "Lawson B155", "team_home": 1, "team_away": 2, "score_home": 2, "score_away": 1, "is_final": false}},
+  {"model": "core.match", "pk": 2, "fields": {"date": "2025-11-03", "time": "19:30:00", "venue": "PMU 202", "team_home": 3, "team_away": 4, "score_home": 1, "score_away": 1, "is_final": false}},
+  {"model": "core.match", "pk": 3, "fields": {"date": "2025-11-04", "time": "17:15:00", "venue": "IM Fields", "team_home": 5, "team_away": 6, "score_home": 0, "score_away": 3, "is_final": false}},
+  {"model": "core.match", "pk": 4, "fields": {"date": "2025-11-06", "time": "20:00:00", "venue": "Rec Center", "team_home": 1, "team_away": 3, "score_home": 2, "score_away": 2, "is_final": false}},
+
+  {"model": "core.goal", "pk": 1, "fields": {"match": 1, "minute": 12, "player": 4,  "scoring_team": 1}},
+  {"model": "core.goal", "pk": 2, "fields": {"match": 1, "minute": 44, "player": 8,  "scoring_team": 2}},
+  {"model": "core.goal", "pk": 3, "fields": {"match": 1, "minute": 78, "player": 3,  "scoring_team": 1}},
+
+  {"model": "core.goal", "pk": 4, "fields": {"match": 2, "minute": 33, "player": 12, "scoring_team": 3}},
+  {"model": "core.goal", "pk": 5, "fields": {"match": 2, "minute": 71, "player": 16, "scoring_team": 4}},
+
+  {"model": "core.goal", "pk": 6, "fields": {"match": 3, "minute": 22, "player": 24, "scoring_team": 6}},
+  {"model": "core.goal", "pk": 7, "fields": {"match": 3, "minute": 58, "player": 22, "scoring_team": 6}},
+  {"model": "core.goal", "pk": 8, "fields": {"match": 3, "minute": 90, "player": 24, "scoring_team": 6}},
+
+  {"model": "core.goal", "pk": 9, "fields": {"match": 4, "minute": 10, "player": 3,  "scoring_team": 1}},
+  {"model": "core.goal", "pk": 10, "fields": {"match": 4, "minute": 26, "player": 11, "scoring_team": 3}},
+  {"model": "core.goal", "pk": 11, "fields": {"match": 4, "minute": 63, "player": 4,  "scoring_team": 1}},
+  {"model": "core.goal", "pk": 12, "fields": {"match": 4, "minute": 84, "player": 12, "scoring_team": 3}}
+]
+

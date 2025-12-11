@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Report · Arguru{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Tournament Report</h1>
+<form method="get" class="row g-3 mb-4">
+  <div class="col-md-3">
+    {{ form.start_date.label_tag }} {{ form.start_date }}
+  </div>
+  <div class="col-md-3">
+    {{ form.end_date.label_tag }} {{ form.end_date }}
+  </div>
+  <div class="col-md-4">
+    {{ form.team.label_tag }} {{ form.team }}
+  </div>
+  <div class="col-md-2 d-flex align-items-end">
+    <button class="btn btn-primary w-100" type="submit">Run Report</button>
+  </div>
+</form>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h2 class="h6 mb-3">Summary</h2>
+    <div class="row">
+      <div class="col-md-4"><strong>Matches:</strong> {{ summary.matches_count }}</div>
+      <div class="col-md-4"><strong>Total goals:</strong> {{ summary.total_goals }}</div>
+      <div class="col-md-4"><strong>Avg goals/match:</strong> {{ summary.avg_goals_per_match|default:"—" }}</div>
+    </div>
+  </div>
+</div>
+
+<table class="table table-striped align-middle">
+  <thead><tr><th>Date</th><th>Time</th><th>Home</th><th></th><th>Away</th><th>Score</th></tr></thead>
+  <tbody>
+  {% for m in matches %}
+    <tr>
+      <td>{{ m.date }}</td>
+      <td>{{ m.time }}</td>
+      <td>{{ m.team_home }}</td>
+      <td class="text-muted">vs</td>
+      <td>{{ m.team_away }}</td>
+      <td>{{ m.score_home }}–{{ m.score_away }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-center text-muted">No matches for the selected filters.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
